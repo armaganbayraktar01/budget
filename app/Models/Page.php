@@ -19,7 +19,7 @@ class Page {
 
     // Slug değerine göre sayfa bul (Router için)
     public function findBySlug(string $slug) {
-        $stmt = $this->db->prepare("SELECT * FROM pages WHERE slug = :slug AND status = 1");
+        $stmt = $this->db->prepare("SELECT * FROM pages WHERE slug = :slug AND is_active = 1");
         $stmt->execute(['slug' => $slug]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
